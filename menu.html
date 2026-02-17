@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Menu — QR Order Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/menu.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="index.html" aria-label="QR Order Hub Home">
+      <span class="logo"><img src="assets/logo.svg" alt="QR Order Hub"></span>
+      <span>
+        <div class="title">QR Order Hub</div>
+        <div class="tag">Exquisite Dining, Seamless Ordering</div>
+      </span>
+    </a>
+
+    <div class="header-actions">
+      <a class="cart-btn" href="cart.html" aria-label="Cart">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M6 6h15l-2 8H7L6 6Z"></path>
+          <path d="M6 6 5 3H2"></path>
+          <path d="M8 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z"></path>
+          <path d="M18 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z"></path>
+        </svg>
+        <span class="cart-badge" id="cartCount">0</span>
+      </a>
+      <a class="nav-link" href="admin-login.html">Owner Login</a>
+      <a class="nav-link" href="staff-login.html">Staff Login</a>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <section class="menu-hero">
+    <h1>Our Menu</h1>
+    <p>Discover our culinary delights</p>
+
+    <div class="search-wrap">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+        <path fill="currentColor" d="M10 4a6 6 0 1 0 3.87 10.6l4.77 4.78 1.42-1.42-4.78-4.77A6 6 0 0 0 10 4Zm0 2a4 4 0 1 1 0 8 4 4 0 0 1 0-8Z"/>
+      </svg>
+      <input id="search" class="input" placeholder="Search for dishes…" aria-label="Search menu">
+    </div>
+
+    <div class="catbar">
+      <div class="catbar-inner" id="catBar"></div>
+    </div>
+
+    <div style="display:flex; justify-content:center; align-items:center; gap:10px; margin-top:14px; flex-wrap:wrap">
+      <button class="btn small" id="openFilters">Filters</button>
+      <span class="badge dot" id="ctxHotel">Hotel</span>
+      <span class="badge" id="ctxTable">Table 01</span>
+      <span class="badge" style="display:none" id="ctxHint">Tip: add notes & addons</span>
+    </div>
+  </section>
+
+  <div class="menu-layout">
+    <section>
+      <div class="items" id="items"></div>
+      <div style="height:70px"></div>
+    </section>
+
+    <aside class="aside">
+      <div class="card white pad">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px">
+          <div>
+            <div class="h3" style="font-family:'Playfair Display',serif">Your cart</div>
+            <div class="smallmuted" style="color:#475467" id="cartMeta">—</div>
+          </div>
+          <a class="btn small" href="cart.html">Open</a>
+        </div>
+        <div class="cart-list" id="cartList"></div>
+        <div class="sep"></div>
+        <div id="totals"></div>
+        <div style="display:flex; gap:10px; margin-top:12px">
+          <button class="btn full primary" id="goCart">Checkout</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<div class="sticky-cart" id="stickyCart">
+  <div class="inner">
+    <div>
+      <div style="font-weight:900" id="stickyCount">0 items</div>
+      <div class="smallmuted" id="stickyTotal">₹0</div>
+    </div>
+    <a class="btn primary" href="cart.html">View cart</a>
+  </div>
+</div>
+
+<div class="modal" id="filtersModal" aria-hidden="true">
+  <div class="sheet">
+    <div style="display:flex; align-items:center; justify-content:space-between; gap:10px">
+      <div class="h3">Filters</div>
+      <button class="btn small" id="closeFilters">Close</button>
+    </div>
+    <div class="sep"></div>
+    <div class="grid">
+      <label class="card pad" style="display:flex; align-items:center; justify-content:space-between; gap:10px; cursor:pointer">
+        <div>
+          <div style="font-weight:900">Veg only</div>
+          <div class="smallmuted">Show only vegetarian dishes.</div>
+        </div>
+        <input type="checkbox" id="fVeg">
+      </label>
+      <label class="card pad" style="display:flex; align-items:center; justify-content:space-between; gap:10px; cursor:pointer">
+        <div>
+          <div style="font-weight:900">Bestsellers</div>
+          <div class="smallmuted">Most ordered items.</div>
+        </div>
+        <input type="checkbox" id="fBest">
+      </label>
+      <label class="card pad" style="display:flex; align-items:center; justify-content:space-between; gap:10px; cursor:pointer">
+        <div>
+          <div style="font-weight:900">Spicy</div>
+          <div class="smallmuted">For spice lovers.</div>
+        </div>
+        <input type="checkbox" id="fSpicy">
+      </label>
+    </div>
+    <div class="sep"></div>
+    <button class="btn primary full" id="applyFilters">Apply</button>
+  </div>
+</div>
+
+<div class="modal" id="notesModal" aria-hidden="true">
+  <div class="sheet">
+    <div style="display:flex; align-items:center; justify-content:space-between; gap:10px">
+      <div>
+        <div class="h3" id="notesTitle">Customize</div>
+        <div class="smallmuted">Add-ons and notes (optional)</div>
+      </div>
+      <button class="btn small" id="closeNotes">Close</button>
+    </div>
+    <div class="sep"></div>
+
+    <div class="grid" style="grid-template-columns:1fr 1fr">
+      <label class="card pad" style="display:flex; align-items:center; justify-content:space-between; gap:10px; cursor:pointer">
+        <div>
+          <div style="font-weight:900">Extra cheese</div>
+          <div class="smallmuted">+ ₹20</div>
+        </div>
+        <input type="checkbox" data-addon="Extra cheese" data-addonprice="20">
+      </label>
+      <label class="card pad" style="display:flex; align-items:center; justify-content:space-between; gap:10px; cursor:pointer">
+        <div>
+          <div style="font-weight:900">Extra spice</div>
+          <div class="smallmuted">+ ₹10</div>
+        </div>
+        <input type="checkbox" data-addon="Extra spice" data-addonprice="10">
+      </label>
+      <label class="card pad" style="display:flex; align-items:center; justify-content:space-between; gap:10px; cursor:pointer">
+        <div>
+          <div style="font-weight:900">No onion</div>
+          <div class="smallmuted">Preference</div>
+        </div>
+        <input type="checkbox" data-addon="No onion" data-addonprice="0">
+      </label>
+      <label class="card pad" style="display:flex; align-items:center; justify-content:space-between; gap:10px; cursor:pointer">
+        <div>
+          <div style="font-weight:900">No garlic</div>
+          <div class="smallmuted">Preference</div>
+        </div>
+        <input type="checkbox" data-addon="No garlic" data-addonprice="0">
+      </label>
+    </div>
+
+    <div class="sep"></div>
+
+    <label class="smallmuted" for="notesText">Special instructions</label>
+    <textarea id="notesText" class="input" style="min-height:110px; resize:vertical" placeholder="Example: medium spice, less oil, pack separately…"></textarea>
+
+    <div style="display:flex; gap:10px; margin-top:12px">
+      <button class="btn full" id="addOnce">Add 1 to cart</button>
+      <button class="btn full primary" id="addAndGo">Add & open cart</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script defer src="js/mock-api.js"></script>
+<script defer src="js/app-state.js"></script>
+<script defer src="js/helpers.js"></script>
+<script defer src="js/menu.js"></script>
+</body>
+</html>

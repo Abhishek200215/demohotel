@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Staff Login — QR Order Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/admin-login.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="index.html" aria-label="QR Order Hub Home">
+      <span class="logo"><img src="assets/logo.svg" alt="QR Order Hub"></span>
+      <span>
+        <div class="title">QR Order Hub</div>
+        <div class="tag">Exquisite Dining, Seamless Ordering</div>
+      </span>
+    </a>
+
+    <div class="header-actions">
+      <a class="cart-btn" href="cart.html" aria-label="Cart">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M6 6h15l-2 8H7L6 6Z"></path>
+          <path d="M6 6 5 3H2"></path>
+          <path d="M8 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z"></path>
+          <path d="M18 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z"></path>
+        </svg>
+        <span class="cart-badge" id="cartCount">0</span>
+      </a>
+      <a class="nav-link" href="admin-login.html">Owner Login</a>
+      <a class="nav-link" href="staff-login.html">Staff Login</a>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <div class="box card pad">
+    <h1 class="h2" style="font-family:'Playfair Display',serif; text-align:center; margin-bottom:6px">Staff login</h1>
+    <p class="smallmuted" style="text-align:center">Kitchen staff access — login and manage incoming orders.</p>
+    <div class="sep"></div>
+
+    <label class="smallmuted" for="email">Email</label>
+    <input id="email" class="input" placeholder="kitchen@hotel-a.com" value="kitchen@hotel-a.com">
+
+    <div style="height:10px"></div>
+
+    <label class="smallmuted" for="password">Password</label>
+    <input id="password" class="input" type="password" placeholder="••••••••" value="kitchen123">
+
+    <div style="height:10px"></div>
+
+    <label class="smallmuted" for="hotelSelect">Hotel</label>
+    <select id="hotelSelect" class="input"></select>
+
+    <div class="sep"></div>
+    <button class="btn full primary" id="login">Login to Kitchen</button>
+    <a class="btn full" href="index.html">Back</a>
+  </div>
+</main>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script defer src="js/mock-api.js"></script>
+<script defer src="js/app-state.js"></script>
+<script defer src="js/helpers.js"></script>
+<script defer src="js/admin-login.js"></script>
+</body>
+</html>

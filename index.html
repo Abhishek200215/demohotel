@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>QR Order Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/index.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="index.html" aria-label="QR Order Hub Home">
+      <span class="logo"><img src="assets/logo.svg" alt="QR Order Hub"></span>
+      <span>
+        <div class="title">QR Order Hub</div>
+        <div class="tag">Exquisite Dining, Seamless Ordering</div>
+      </span>
+    </a>
+
+    <div class="header-actions">
+      <a class="cart-btn" href="cart.html" aria-label="Cart">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M6 6h15l-2 8H7L6 6Z"></path>
+          <path d="M6 6 5 3H2"></path>
+          <path d="M8 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z"></path>
+          <path d="M18 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z"></path>
+        </svg>
+        <span class="cart-badge" id="cartCount">0</span>
+      </a>
+      <a class="nav-link" href="admin-login.html">Owner Login</a>
+      <a class="nav-link" href="staff-login.html">Staff Login</a>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero">
+  
+
+    <div class="bg" style="background-image:url('https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?auto=format&fit=crop&w=1920&q=80')"></div>
+    <div class="content">
+      <div class="avatar"><img src="https://images.unsplash.com/photo-1541544741938-0af808871cc0?auto=format&fit=crop&w=300&q=80" alt="Dining"></div>
+      <h1>QR Order Hub</h1>
+      <div class="sub">Exquisite Dining, Seamless Ordering</div>
+      
+      <div class="cta">
+        <a class="btn primary" href="scan.html">Start Ordering <span aria-hidden="true">→</span></a>
+      </div>
+
+        <marquee 
+behavior="scroll" 
+direction="left" 
+scrollamount="5"
+style="
+background: linear-gradient(90deg,#7a0f25,#a4142f);
+color:#fcff36;
+font-family: 'Georgia', serif;
+font-size:14px;
+letter-spacing:0.5px;
+padding:10px 0;
+border-top:1px solid rgba(255,215,0,0.2);
+border-bottom:1px solid rgba(255,215,0,0.2);
+box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+margin-top: 30px;
+">🚀 This is an early preview of QR Order Hub. We’re partnering with select hotels to craft a seamless dining experience — and this is just the beginning.
+</marquee>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section-title">Why Choose Us</h2>
+    <div class="gold-rule"></div>
+
+    <div class="cards3">
+      <div class="feature-card">
+        <div class="icon">🍽️</div>
+        <h3>Diverse Menu</h3>
+        <p>Organized categories, fast search and quick add-to-cart — perfect for dine-in ordering.</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon">⏱️</div>
+        <h3>Quick Service</h3>
+        <p>Live kitchen status updates so customers know exactly what’s happening with their order.</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon">⭐</div>
+        <h3>Quality Food</h3>
+        <p>Premium presentation with a clean UI that makes your restaurant look professional.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-bottom:10px">
+    <h2 class="section-title">Staff &amp; Administration</h2>
+    <p class="section-subtitle">Access portals for management and kitchen staff</p>
+
+    <div class="cards3" style="margin-top:28px">
+      <div class="portal-card">
+        <h4>Platform Owner</h4>
+        <p>Monitor hotels and platform settings (demo-ready).</p>
+        <div style="margin-top:14px"><a class="btn small" href="platform-login.html">Open</a></div>
+      </div>
+      <div class="portal-card">
+        <h4>Hotel Admin</h4>
+        <p>Manage menu, tables and staff inside a hotel.</p>
+        <div style="margin-top:14px"><a class="btn small" href="admin-login.html">Open</a></div>
+      </div>
+      <div class="portal-card">
+        <h4>Kitchen Staff</h4>
+        <p>View and manage incoming orders (kitchen dashboard).</p>
+        <div style="margin-top:14px"><a class="btn small" href="staff-login.html">Open</a></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="cols">
+      <div>
+        <div style="font-family:'Playfair Display',serif; font-weight:700; font-size:18px">QR Order Hub</div>
+        <div class="smallmuted" style="margin-top:6px">Demo UI — multi-hotel QR ordering flow with kitchen tracking.</div>
+      </div>
+      <div>
+        <div style="font-weight:800">Quick Links</div>
+        <div style="margin-top:8px; display:grid; gap:6px">
+          <a class="smallmuted" href="scan.html">Scan QR</a>
+          <a class="smallmuted" href="menu.html?hotel=hotel-a&table=01&t=demo">Menu demo</a>
+          <a class="smallmuted" href="cart.html">Cart</a>
+        </div>
+      </div>
+      <div>
+        <div style="font-weight:800">Portals</div>
+        <div style="margin-top:8px; display:grid; gap:6px">
+          <a class="smallmuted" href="admin-login.html">Owner</a>
+          <a class="smallmuted" href="staff-login.html">Staff</a>
+          <a class="smallmuted" href="platform-login.html">Platform</a>
+        </div>
+      </div>
+    </div>
+<div style="text-align:center; font-family:'Playfair Display',serif; font-size:15px; line-height:1.8; margin-top:30px;">
+  © 2026 QR Order Hub. All rights reserved.
+  <br>
+  For hotel partnerships or product inquiries:
+  <a href="mailto:abhishekabhi49650@gmail.com" 
+     style="color:#f3ff49; text-decoration:none;">
+     Contact Us
+  </a>
+  <br>
+  <span style="font-size:12px; opacity:0.7;">
+    Platform designed & developed by 
+    <a href="https://www.abhisheket.com" target="_blank" 
+       style="color:#49ff67; text-decoration:none;">
+       Abhishek
+    </a>
+  </span>
+</div>
+
+
+  </footer>
+</main>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script defer src="js/mock-api.js"></script>
+<script defer src="js/app-state.js"></script>
+<script defer src="js/helpers.js"></script>
+<script defer>
+  (async()=>{ await AppState.init(); AppState.applyTheme(); updateCartBadge(); })();
+</script>
+</body>
+</html>
